@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Libros</title>
+</head>
+<body>
+    <h1>Lista de Libros de la Biblioteca</h1>
+
+    {% if libros %}
+        <ul>
+        {% for libro in libros %}
+            <li>{{ libro.titulo }} - {{ libro.autor }} ({{ libro.fecha_publicacion }})</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aún no hay libros en la biblioteca.</p>
+    {% endif %}
+
+</body>
+</html>
