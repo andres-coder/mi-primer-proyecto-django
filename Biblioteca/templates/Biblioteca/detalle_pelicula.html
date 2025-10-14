@@ -1,0 +1,44 @@
+{% extends "Biblioteca/base.html" %}
+
+{% block title %}Detalle de la Película: {{ pelicula.titulo }}{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <h1 class="display-5 fw-bold text-center mb-5 text-danger">{{ pelicula.titulo }}</h1>
+        <div class="row">
+            
+            {# Columna de Póster y Datos Rápidos #}
+            <div class="col-md-4 text-center">
+                {# CLASE APLICADA: detail-cover #}
+                <img src="{{ pelicula.poster }}" alt="Póster de {{ pelicula.titulo }}" class="img-fluid rounded shadow detail-cover">
+                <ul class="list-group list-group-flush mt-4">
+                    <li class="list-group-item"><strong>Director:</strong> {{ pelicula.director }}</li>
+                    <li class="list-group-item"><strong>Año:</strong> {{ pelicula.anio_lanzamiento }}</li>
+                    <li class="list-group-item"><strong>Duración:</strong> {{ pelicula.duracion_minutos|default:"N/A" }} minutos</li>
+                </ul>
+            </div>
+
+            {# Columna de Descripción/Sinopsis #}
+            <div class="col-md-8">
+                <h3 class="fw-bold border-bottom pb-2">Ficha Técnica</h3>
+                
+                <div class="p-3 border rounded bg-light">
+                    <p class="lead text-dark">
+                        Título: {{ pelicula.titulo }} <br>
+                        Dirigida por: {{ pelicula.director }} <br>
+                        Fecha de Estreno: {{ pelicula.anio_lanzamiento }} <br>
+                        Duración: {{ pelicula.duracion_minutos|default:"N/A" }} minutos <br><br>
+                    </p>
+                </div>
+                
+                <h4 class="mt-4">Detalles Adicionales</h4>
+                <ul>
+                    <p>ID de Registro: {{ pelicula.pk }}</p>
+                    <p>Formato: Digital</p>
+                </ul>
+
+                <a href="{% url 'lista_peliculas' %}" class="btn btn-secondary mt-4">Volver a la Lista de Películas</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

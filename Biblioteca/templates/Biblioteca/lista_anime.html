@@ -1,0 +1,38 @@
+{% extends "Biblioteca/base.html" %}
+
+{% block title %}Anime{% endblock %}
+
+{% block content %}
+    <h1 class="display-4 fw-light text-center mb-4">Colección de Anime</h1>
+    <p class="lead text-center text-muted">Descubre la mejor colección de Animes:</p>
+
+    {% if animes %}
+        <div class="book-list book-list-anime py-3"> 
+            
+            {% for anime in animes %}
+                
+                {# INICIO DEL ENLACE - Hace clicable toda la tarjeta #}
+                <a href="{% url 'detalle_anime' pk=anime.pk %}" class="text-decoration-none text-dark">
+                    <div class="book-card">
+                        <img src="{{ anime.portada }}" alt="Portada de {{ anime.titulo }}" class="book-cover">
+                        
+                        {# Contenido que se ve por defecto #}
+                        <div class="book-details">
+                            <h3>{{ anime.titulo }}</h3>
+                            
+                            <p class="book-author">Género: {{ anime.genero }}</p>
+                            
+                            <p class="book-author">Temporada: {{ anime.temporada }}</p>
+                        </div>
+                        
+                    </div>
+                </a>
+                {# FIN DEL ENLACE #}
+                
+            {% endfor %}
+            
+        </div>
+    {% else %}
+        <p class="alert alert-info text-center mt-4">Aún no hay series de anime en la biblioteca.</p>
+    {% endif %}
+{% endblock %}

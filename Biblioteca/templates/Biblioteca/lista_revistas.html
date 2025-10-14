@@ -1,0 +1,30 @@
+{% extends "Biblioteca/base.html" %}
+{% block title %}Revistas Científicas{% endblock %}
+
+{% block content %}
+    <h1 class="display-4 fw-light text-center mb-4">Revistas Científicas</h1>
+    <p class="lead text-center text-muted">Explora los últimos avances en la ciencia:</p>
+
+    {% if revistas %}
+        <div class="book-list book-list-revistas py-3"> {# Asumo que quieres la clase de color aquí #}
+            {% for revista in revistas %}
+                
+                {# INICIO DEL ENLACE - Hace clicable toda la tarjeta #}
+                <a href="{% url 'detalle_revista' pk=revista.pk %}" class="text-decoration-none text-dark">
+                    <div class="book-card"> 
+                        <img src="{{ revista.portada }}" alt="Portada de {{ revista.titulo }}" class="book-cover">
+                        <div class="book-details">
+                            <h3>{{ revista.titulo }}</h3>
+                            <p class="book-author">Editor: {{ revista.editor }}</p>
+                            <p class="book-author">Volumen: {{ revista.volumen }}, Número: {{ revista.numero }}</p>
+                        </div>
+                    </div>
+                </a>
+                {# FIN DEL ENLACE #}
+                
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="alert alert-info text-center mt-4">Aún no hay revistas en la biblioteca.</p>
+    {% endif %}
+{% endblock %}

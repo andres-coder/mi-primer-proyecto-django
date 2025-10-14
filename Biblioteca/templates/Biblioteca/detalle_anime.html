@@ -1,0 +1,42 @@
+{% extends "Biblioteca/base.html" %}
+
+{% block title %}Detalle del Anime: {{ anime.titulo }}{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <h1 class="display-5 fw-bold text-center mb-5 text-success">{{ anime.titulo }}</h1>
+        <div class="row">
+            
+            {# Columna de Portada y Datos Rápidos #}
+            <div class="col-md-4 text-center">
+                {# CLASE APLICADA: detail-cover #}
+                <img src="{{ anime.portada }}" alt="Portada de {{ anime.titulo }}" class="img-fluid rounded shadow detail-cover">
+                <ul class="list-group list-group-flush mt-4">
+                    <li class="list-group-item"><strong>Género:</strong> {{ anime.genero }}</li>
+                    <li class="list-group-item"><strong>Temporadas:</strong> {{ anime.temporada }}</li>
+                    {# Si después añades num_capitulos: #}
+                    {# <li class="list-group-item"><strong>Capítulos:</strong> {{ anime.num_capitulos }}</li> #}
+                </ul>
+            </div>
+
+            {# Columna de Sinopsis #}
+            <div class="col-md-8">
+                <h3 class="fw-bold border-bottom pb-2">Sinopsis</h3>
+                
+                <div class="p-3 border rounded bg-light">
+                    <p class="lead text-dark">{{ anime.sinopsis|default:"Sinopsis no disponible."|linebreaks }}</p>
+                </div>
+                
+                <h4 class="mt-4">Detalles Adicionales</h4>
+                <ul>
+                    <p>ID de Registro: {{ anime.pk }}</p>
+                    <p>Formato: Digital</p>
+                    <p>Género: {{ anime.genero }}</p>
+                    <p>Temporadas: {{ anime.temporada }}</p>
+                </ul>
+
+                <a href="{% url 'lista_anime' %}" class="btn btn-secondary mt-4">Volver a la Lista de Anime</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

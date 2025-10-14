@@ -1,0 +1,44 @@
+{% extends "Biblioteca/base.html" %}
+
+{% block title %}Detalle de la Revista: {{ revista.titulo }}{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <h1 class="display-5 fw-bold text-center mb-5 text-info">{{ revista.titulo }}</h1>
+        <div class="row">
+            
+            {# Columna de Portada y Datos Rápidos #}
+            <div class="col-md-4 text-center">
+                {# CLASE APLICADA: detail-cover #}
+                <img src="{{ revista.portada }}" alt="Portada de {{ revista.titulo }}" class="img-fluid rounded shadow detail-cover">
+                <ul class="list-group list-group-flush mt-4">
+                    <li class="list-group-item"><strong>Editor:</strong> {{ revista.editor }}</li>
+                    <li class="list-group-item"><strong>Volumen:</strong> {{ revista.volumen }}</li>
+                    <li class="list-group-item"><strong>Número:</strong> {{ revista.numero }}</li>
+                    <li class="list-group-item"><strong>ISSN:</strong> {{ revista.ISSN|default:"N/A" }}</li>
+                </ul>
+            </div>
+
+            {# Columna de Datos de Publicación #}
+            <div class="col-md-8">
+                <h3 class="fw-bold border-bottom pb-2">Datos de Publicación</h3>
+                
+                <div class="p-3 border rounded bg-light">
+                    <p class="lead text-dark">
+                        Esta es la edición Vol. {{ revista.volumen }} , Número {{ revista.numero }} de la revista científica "{{ revista.titulo }}".<br>
+                        Editada por: {{ revista.editor }}.<br>
+                        <br><br>
+                    </p>
+                </div>
+                
+                <h4 class="mt-4">Información de Indexación</h4>
+                <ul>
+                    <p>ID de Registro: {{ revista.pk }}</p>
+                    <p>ISSN: {{ revista.ISSN|default:"No registrado" }}</p>
+                </ul>
+
+                <a href="{% url 'lista_revistas' %}" class="btn btn-secondary mt-4">Volver a la Lista de Revistas</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

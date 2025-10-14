@@ -1,0 +1,173 @@
+{% extends "Biblioteca/base.html" %}
+
+{% block title %}Inicio - Mi Biblioteca{% endblock %}
+
+{% block content %}
+    
+    {# 1. JUMBOTRON/HERO SECTION (Tu bienvenida) #}
+    <div class="p-5 mb-4 bg-light rounded-3 text-center shadow-sm">
+        <div class="container-fluid py-5">
+            <h1 class="display-3 fw-bold text-primary">Bienvenido a Mi Biblioteca Digital</h1>
+            <p class="col-md-8 fs-4 mx-auto text-muted">
+                Una colección organizada y estilizada de tus libros, revistas, anime y películas favoritas.
+            </p>
+            <a class="btn btn-primary btn-lg mt-3" href="{% url 'lista_libros' %}" role="button">
+                Explorar Libros Ahora
+            </a>
+        </div>
+    </div>
+
+    <hr>
+    
+    {# 2. DASHBOARD DE ESTADÍSTICAS DINÁMICAS (Nuevo y con personalidad) #}
+<h2 class="text-center mb-4 mt-5 fw-light">Colección en Cifras</h2>
+<div class="row text-center mb-5">
+    
+    {# Tarjeta 1: Libros (Color Azul Primario) #}
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card border-primary h-100 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-primary">{{ conteo.libros }}</h3>
+                <p class="card-text text-muted">Libros</p>
+                <a href="{% url 'lista_libros' %}" class="btn btn-sm btn-primary">Ver</a>  </div>
+        </div>
+    </div>
+    
+    {# Tarjeta 2: Anime (Color Verde Success) #}
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card border-success h-100 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-success">{{ conteo.anime }}</h3>
+                <p class="card-text text-muted">Series de Anime</p>
+                <a href="{% url 'lista_anime' %}" class="btn btn-sm btn-success">Ver</a>  </div>
+        </div>
+    </div>
+    
+    {# Tarjeta 3: Películas (Color Rojo Danger) #}
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card border-danger h-100 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-danger">{{ conteo.peliculas }}</h3>
+                <p class="card-text text-muted">Películas</p>
+                <a href="{% url 'lista_peliculas' %}" class="btn btn-sm btn-danger">Ver</a>  </div>
+        </div>
+    </div>
+    
+    {# Tarjeta 4: Revistas (Color Turquesa Info) #}
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card border-info h-100 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-info">{{ conteo.revistas }}</h3>
+                <p class="card-text text-muted">Revistas Científicas</p>
+                <a href="{% url 'lista_revistas' %}" class="btn btn-sm btn-info">Ver</a>  </div>
+        </div>
+    </div>
+</div>
+    
+    <hr>
+    
+{# 3. SECCIÓN DE DESTACADOS (Interacción visual) #}
+<h2 class="text-center mb-4 mt-5 fw-light">Echa un vistazo a nuestros Destacados</h2>
+
+{# Libros - USANDO LA RUTA SIMPLE #}
+<h3 class="text-center text-primary mb-3">Libros</h3>
+<div class="row justify-content-center g-3 mb-5">
+    {% for item in destacados.libros %}
+        <div class="col-auto">
+            {# ENLACE AGREGADO: Redirige al detalle del libro #}
+            <a href="{% url 'detalle_libro' pk=item.pk %}" class="text-decoration-none text-dark">
+                <div class="card text-center" style="width: 180px;">
+                    <img src="{{ item.portada }}" class="card-img-top book-cover-home" alt="{{ item.titulo }}">
+                    <div class="card-body p-2">
+                        <p class="card-title small fw-bold mb-0 text-truncate">{{ item.titulo }}</p>
+                        <p class="card-text small text-muted">por {{ item.autor }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    {% empty %}
+        <div class="col-12"><p class="alert alert-warning text-center">No hay libros destacados.</p></div>
+    {% endfor %}
+</div>
+
+{# Anime - USANDO LA RUTA SIMPLE #}
+<h3 class="text-center text-success mb-3">Anime</h3>
+<div class="row justify-content-center g-3 mb-5">
+    {% for item in destacados.anime %}
+        <div class="col-auto">
+            {# ENLACE AGREGADO: Redirige al detalle del anime #}
+            <a href="{% url 'detalle_anime' pk=item.pk %}" class="text-decoration-none text-dark">
+                <div class="card text-center" style="width: 180px;">
+                    <img src="{{ item.portada }}" class="card-img-top book-cover-home" alt="{{ item.titulo }}">
+                    <div class="card-body p-2">
+                        <p class="card-title small fw-bold mb-0 text-truncate">{{ item.titulo }}</p>
+                        <p class="card-text small text-muted">T: {{ item.temporada }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    {% empty %}
+        <div class="col-12"><p class="alert alert-warning text-center">No hay anime destacado.</p></div>
+    {% endfor %}
+</div>
+
+{# Películas - USANDO LA RUTA SIMPLE (con campo 'poster') #}
+<h3 class="text-center text-danger mb-3">Películas</h3>
+<div class="row justify-content-center g-3 mb-5">
+    {% for item in destacados.peliculas %}
+        <div class="col-auto">
+            {# ENLACE AGREGADO: Redirige al detalle de la película #}
+            <a href="{% url 'detalle_pelicula' pk=item.pk %}" class="text-decoration-none text-dark">
+                <div class="card text-center" style="width: 180px;">
+                    <img src="{{ item.poster }}" class="card-img-top book-cover-home" alt="{{ item.titulo }}">
+                    <div class="card-body p-2">
+                        <p class="card-title small fw-bold mb-0 text-truncate">{{ item.titulo }}</p>
+                        <p class="card-text small text-muted">Director: {{ item.director }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    {% empty %}
+        <div class="col-12"><p class="alert alert-warning text-center">No hay películas destacadas.</p></div>
+    {% endfor %}
+</div>
+
+{# Revistas Científicas - USANDO LA RUTA SIMPLE #}
+<h3 class="text-center text-info mb-3">Revistas Científicas</h3>
+<div class="row justify-content-center g-3 mb-5">
+    {% for item in destacados.revistas %}
+        <div class="col-auto">
+            {# ENLACE AGREGADO: Redirige al detalle de la revista #}
+            <a href="{% url 'detalle_revista' pk=item.pk %}" class="text-decoration-none text-dark">
+                <div class="card text-center" style="width: 180px;">
+                    <img src="{{ item.portada }}" class="card-img-top book-cover-home" alt="{{ item.titulo }}">
+                    <div class="card-body p-2">
+                        <p class="card-title small fw-bold mb-0 text-truncate">{{ item.titulo }}</p>
+                        <p class="card-text small text-muted">Vol: {{ item.volumen }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    {% empty %}
+        <div class="col-12"><p class="alert alert-warning text-center">No hay revistas destacadas.</p></div>
+    {% endfor %}
+</div>
+
+<hr>
+
+<div class="row text-center mt-5">
+    <div class="col-md-4">
+        <h2 class="text-primary">Organizado</h2>
+        <p class="text-muted">Todos tus elementos organizados en una cuadrícula clara y sencilla.</p>
+    </div>
+    <div class="col-md-4">
+        <h2 class="text-success">Rápido</h2>
+        <p class="text-muted">Navegación fluida y carga rápida en todas las secciones.</p>
+    </div>
+    <div class="col-md-4">
+        <h2 class="text-info">Moderno</h2>
+        <p class="text-muted">Diseño moderno y responsivo gracias a la integración de Bootstrap.</p>
+    </div>
+</div>
+
+{% endblock %}  

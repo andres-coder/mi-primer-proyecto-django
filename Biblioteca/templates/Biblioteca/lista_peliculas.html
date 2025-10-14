@@ -1,0 +1,30 @@
+{% extends "Biblioteca/base.html" %}
+{% block title %}Películas{% endblock %}
+
+{% block content %}
+    <h1 class="display-4 fw-light text-center mb-4">Colección de Películas</h1>
+    <p class="lead text-center text-muted">Descubre las mejores Películas:</p>
+
+    {% if peliculas %}
+        <div class="book-list book-list-peliculas py-3"> {# Asumo que quieres la clase de color aquí #}
+            {% for pelicula in peliculas %}
+                
+                {# INICIO DEL ENLACE - Hace clicable toda la tarjeta #}
+                <a href="{% url 'detalle_pelicula' pk=pelicula.pk %}" class="text-decoration-none text-dark">
+                    <div class="book-card">
+                        <img src="{{ pelicula.poster }}" alt="Póster de {{ pelicula.titulo }}" class="book-cover">
+                        <div class="book-details">
+                            <h3>{{ pelicula.titulo }}</h3>
+                            <p class="book-author">Director: {{ pelicula.director }}</p>
+                            <p class="book-author">Año: {{ pelicula.anio_lanzamiento }}</p>
+                        </div>
+                    </div>
+                </a>
+                {# FIN DEL ENLACE #}
+                
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="alert alert-info text-center mt-4">Aún no hay películas en la biblioteca.</p>
+    {% endif %}
+{% endblock %}

@@ -1,21 +1,41 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Lista de Libros</title>
-</head>
-<body>
-    <h1>Lista de Libros de la Biblioteca</h1>
+{% extends "Biblioteca/base.html" %}
+
+{% block title %}Libros{% endblock %}
+
+{% block content %}
+    
+    {# Usamos 'display-4' para un título grande y 'fw-light' para un estilo moderno #}
+    <h1 class="display-4 fw-light text-center mb-4">Biblioteca de Libros</h1> 
+    
+    {# Texto descriptivo con una clase de estilo Bootstrap #}
+    <p class="lead text-center text-muted">Explora la mejor colección de libros:</p>
 
     {% if libros %}
-        <ul>
-        {% for libro in libros %}
-            <li>{{ libro.titulo }} - {{ libro.autor }} ({{ libro.fecha_publicacion }})</li>
-        {% endfor %}
-        </ul>
+        {# Mantenemos .book-list pero podríamos añadir la clase Bootstrap 'py-3' para padding vertical #}
+        <div class="book-list book-list-libros py-3"> {# Asumo que quieres la clase de color aquí #}
+            {% for libro in libros %}
+                
+                {# INICIO DEL ENLACE - Hace clicable toda la tarjeta #}
+                <a href="{% url 'detalle_libro' pk=libro.pk %}" class="text-decoration-none text-dark">
+                    <div class="book-card">
+                        <img src="{{ libro.portada }}" alt="Portada de {{ libro.titulo }}" class="book-cover">
+                        <div class="book-details">
+                            {# Usamos 'fw-bold' para el título #}
+                            <h3 class="fw-bold">{{ libro.titulo }}</h3> 
+                            
+                            {# Usamos 'text-muted' para el autor y la fecha #}
+                            <p class="book-author text-muted">de {{ libro.autor }}</p>
+                            <p class="book-author text-muted">Publicado: {{ libro.fecha_publicacion|default:"N/A" }}</p>
+                            
+                        </div>
+                    </div>
+                </a>
+                {# FIN DEL ENLACE #}
+                
+            {% endfor %}
+        </div>
     {% else %}
-        <p>Aún no hay libros en la biblioteca.</p>
+        {# Usamos la clase de alerta de Bootstrap para un mensaje más visible #}
+        <p class="alert alert-info text-center mt-4">Aún no hay libros en la biblioteca.</p>
     {% endif %}
-
-</body>
-</html>
+{% endblock %}

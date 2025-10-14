@@ -1,0 +1,151 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px; 
+    margin: 0 auto;
+    text-align: center;
+}
+
+.book-list {
+    display: flex; 
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+    background-color: #f8f9fa; 
+    padding: 20px;
+    border-top: 5px solid #ff0505; 
+    border-radius: 8 8 8px 8px; 
+}
+
+/* ------------------ ESTILOS DE TARJETA (Listados) ------------------ */
+.book-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    /* Altura FIJA para todas las tarjetas */
+    height: 370px;
+    min-height: 470px;
+    width: 200px;
+    padding-bottom: 10px;
+    text-align: center;
+    transition: transform 0.2s;
+    position: relative; 
+}
+
+/* Aseguramos que el enlace tenga el mismo estilo */
+.book-list a.text-decoration-none {
+    display: block;
+    /* Permite que la sombra y la transformación de la tarjeta funcionen correctamente */
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ------------------ ESTILOS DE PORTADA (Listados) ------------------ */
+.book-cover {
+    width: 100%;
+    /* Altura uniforme para TODAS las portadas de los listados (Ajustado a 280px) */
+    height: 280px; 
+    /* CLAVE para mantener la uniformidad visual */
+    object-fit: cover;
+}
+
+/* --- CLASE PARA LAS PORTADAS DE DESTACADOS EN LA PÁGINA DE INICIO --- */
+.book-cover-home {
+    /* Mantenemos un tamaño similar a book-card para que destaquen */
+    width: 100%; 
+    height: 280px; 
+    object-fit: cover;
+    object-position: top; 
+}
+
+.book-details {
+    padding: 10px;
+    transition: opacity 0.3s ease;
+    height: 80px;
+}
+
+.book-details h3 {
+    margin: 0;
+    font-size: 1.1em;
+    color: #333;
+    /* Asegura que los títulos que son largos no rompan el diseño */
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+}
+
+.book-author {
+    margin-top: 5px;
+    font-size: 0.9em;
+    color: #666;
+    
+    /* CAMBIO CLAVE 3: Limita el texto a 2 líneas antes de cortarlo con puntos suspensivos */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ------------------ ESTILOS POPUP (Sinopsis) ------------------ */
+.sinopsis-popup {
+    opacity: 0; 
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: calc(100% - 10px);
+    background-color: rgba(237, 242, 242, 0.985);
+    color: rgb(0, 0, 0);
+    font-size: 0.95em; 
+    padding: 10px; /* Agregamos padding al popup */
+    /* Ajustes para el texto dentro del popup */
+    margin-bottom: 5px;
+    line-height: 1.4; 
+    text-align: left; /* Aseguramos que el texto fluya normalmente */
+    overflow-y: auto; /* Permite desplazamiento si la sinopsis es muy larga */
+}
+
+
+
+/* ------------------ NUEVO ESTILO: IMAGEN DE PÁGINA DE DETALLE ------------------ */
+.detail-cover {
+    max-height: 500px; /* Un poco más de altura máxima */
+    width: auto; /* el ancho se ajuste proporcionalmente */
+    max-width: 100%;
+    
+    /* CLAVE: Muestra la imagen COMPLETA (sin recortar) */
+    object-fit: contain !important; 
+    
+    /* Centra la imagen */
+    display: block; 
+    margin: 0 auto;
+}
+
+/* ------------------ ESTILOS DE BOTONES (Efectos) ------------------ */
+.btn {
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+}
+.btn:hover {
+    transform: translateY(-1px); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); 
+}
+
+.author-photo {
+    width: 180px; /* Tamaño de la foto (un poco más grande que el sugerido) */
+    height: 180px; 
+    object-fit: cover; /* Asegura que la imagen llene el espacio */
+    border-radius: 50%; /* Formato circular */
+    float: right; /* CLAVE: Alinea la imagen a la derecha del texto */
+    margin-left: 15px; /* Espacio entre la imagen y el texto */
+    margin-bottom: 5px; /* Espacio inferior */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
